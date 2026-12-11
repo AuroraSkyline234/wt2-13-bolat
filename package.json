@@ -1,19 +1,22 @@
 {
   "name": "wt2-13-bolat",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Hotel and Hostel Booking stay price calculator",
+  "main": "server.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
+  "dependencies": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AuroraSkyline234/wt2-13-bolat.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Bolat Islam",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/AuroraSkyline234/wt2-13-bolat/issues"
   },
