@@ -1,8 +1,8 @@
 {
   "name": "wt2-13-bolat",
   "version": "1.0.0",
-  "description": "Hotel and Hostel Booking stay price calculator",
-  "main": "server.js",
+  "description": "Hotel and hostel room directory and stay calculator",
+  "main": "app.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",

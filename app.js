@@ -1,0 +1,26 @@
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import pages from './routes/pages.routes.js';
+import rooms from './routes/rooms.routes.js';
+import calculator from './routes/calculator.routes.js';
+import api from './routes/api.routes.js';
+import logger from './middlewares/logger.js';
+import notFound from './middlewares/not-found.js';
+import errorHandler from './middlewares/error-handler.js';
+
+const app = express();
+const folder = (name) => fileURLToPath(new URL(name, import.meta.url));
+app.set('views', folder('./views'));
+app.set('view engine', 'ejs');
+app.locals.money = (value) => value.toLocaleString('en-US') + ' ₸';
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(folder('./public'), { index: false }));
+app.use(logger);
+app.use('/', pages);
+app.use('/rooms', rooms);
+app.use('/calculator', calculator);
+app.use('/api', api);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
