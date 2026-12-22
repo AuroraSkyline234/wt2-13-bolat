@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<section class="narrow"><a href="<%= action %>">← Cancel</a>
+<form class="panel" method="post" action="<%= action %>">
+<h1><%= title %></h1>
+<% if(message){ %><p class="warning" role="alert"><%= message %></p><% } %>
+<div class="grid">
+<% for(const [key,label] of Object.entries({number:'Room number',type:'Room type',capacity:'Capacity',pricePerNight:'Nightly rate (KZT)',floor:'Floor',amenities:'Amenities (comma-separated)',description:'Description'})){
+ const rule=schema[key]; %>
+<label class="<%= key==='description'?'wide':'' %>"><%= label %>
+<% if(key==='type'){ %>
+<select name="type" required><option value="">Select type</option>
+<% for(const t of rule.values){ %><option <%= values.type===t?'selected':'' %>><%= t %></option><% } %>
+</select>
+<% }else if(rule.type==='string'){ %>
+<input name="<%= key %>" value="<%= values[key]??'' %>" minlength="<%= rule.min||0 %>" maxlength="<%= rule.max %>" <%= rule.required?'required':'' %>>
+<% }else{ %>
+<input type="number" name="<%= key %>" value="<%= values[key]??'' %>" min="<%= rule.min %>" max="<%= rule.max %>" step="<%= rule.type==='integer'?1:'any' %>" required>
+<% } %>
+<% if(errors[key]){ %><small role="alert"><%= errors[key] %></small><% } %></label>
+<% } %>
+</div><button>Save room</button></form></section>
+<%- include('../partials/footer') %>

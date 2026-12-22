@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<section class="narrow">
+<p class="tag">Hotel & hostel</p>
+<h1>Stay calculator</h1>
+<% if(message){ %><p role="alert" class="<%= result?'notice':'warning' %>"><%= message %></p><% } %>
+<% if(result){ %>
+<section class="panel"><h2><%= money(result.total) %> · <%= result.nights %> nights</h2>
+<p>Subtotal <%= money(result.subtotal) %> · Discount <%= money(result.discounts) %> · Tourist fee <%= money(result.fees) %></p>
+<small>Category <%= result.category %></small></section><% } %>
+<form class="panel" method="post" action="/calculator">
+<div class="grid">
+<% for(const [key,label] of Object.entries({nightlyRate:'Nightly rate (KZT)',guests:'Guests',checkIn:'Check-in',checkOut:'Check-out',extraBed:'Extra bed (+5,000 ₸ per night)',season:'Season'})){ %>
+<label><%= label %>
+<% if(key==='extraBed'||key==='season'){ %>
+<select name="<%= key %>" required>
+<% for(const option of key==='season'?['mid','low','high']:['no','yes']){ %>
+<option <%= values[key]===option?'selected':'' %>><%= option %></option><% } %>
+</select>
+<% }else if(key.startsWith('check')){ %>
+<input name="<%= key %>" type="date" value="<%= values[key] %>" required>
+<% }else{ %>
+<input name="<%= key %>" type="number" min="1" max="<%= key==='guests'?12:10000000 %>" step="<%= key==='guests'?1:'any' %>" value="<%= values[key] %>" required>
+<% } %>
+<% if(errors[key]){ %><small role="alert"><%= errors[key] %></small><% } %></label><% } %>
+</div><button>Calculate</button></form>
+<% if(history.length){ %><h2>Recent stays</h2>
+<% for(const entry of history){ %><div class="bar rate"><span><%= entry.input.checkIn %> → <%= entry.input.checkOut %></span><strong><%= money(entry.result.total) %></strong></div><% } %><% } %>
+</section><%- include('partials/footer') %>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | Altau Lodge</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="/"><svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path d="M2 26L15 4l13 22H2M15 26L26 9l9 17H15" fill="none" stroke="currentColor" stroke-width="2"/></svg>Altau Lodge</a>
+<% for(const [url,name] of [['/','Home'],['/rooms','Rooms'],['/calculator','Calculator'],['/about','About']]){ %>
+<a href="<%= url %>" <%= title===name||title==='Stay calculator'&&name==='Calculator'?'aria-current=page':'' %>><%= name %></a>
+<% } %>
+</nav></header>
+<main class="wrap">
+

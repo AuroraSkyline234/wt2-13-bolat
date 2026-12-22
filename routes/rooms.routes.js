@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import * as rooms from '../controllers/rooms.controller.js';
+import loadItem from '../middlewares/load-item.js';
+import { validate } from '../middlewares/validate.js';
+import { schema } from '../services/rooms.service.js';
+const router = Router();
+const check = validate(schema);
+router.get('/', rooms.index);
+router.get('/new', rooms.prepare, rooms.form);
+router.post('/', rooms.prepare, check, rooms.save);
+router.get('/:id', loadItem, rooms.show);
+router.get('/:id/edit', loadItem, rooms.prepare, rooms.form);
+router.post('/:id', loadItem, rooms.prepare, check, rooms.save);
+router.post('/:id/delete', loadItem, rooms.remove);
+export default router;
