@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<div class="bar"><div><p class="tag">Hotel & hostel</p><h1>Rooms</h1></div><a class="btn" href="/rooms/new">＋ Add room</a></div>
+<% if(message){ %><p class="notice"><%= message %></p><% } %>
+<form class="panel filters" action="/rooms">
+<label>Search<input name="q" value="<%= filters.q %>" placeholder="Number or amenity"></label>
+<label>Room type<select name="type"><option value="">All types</option>
+<% for(const type of types){ %><option <%= filters.type===type?'selected':'' %>><%= type %></option><% } %></select></label>
+<label>Sort by<select name="sort">
+<% for(const sort of sorts){ %><option value="<%= sort %>" <%= filters.sort===sort?'selected':'' %>><%= ({number:'Room number',pricePerNight:'Nightly rate',capacity:'Capacity',floor:'Floor'})[sort] %></option><% } %></select></label>
+<label>Order<select name="order"><option value="asc" <%= filters.order==='asc'?'selected':'' %>>Ascending</option><option value="desc" <%= filters.order==='desc'?'selected':'' %>>Descending</option></select></label>
+<button>Apply</button><a href="/rooms">Reset</a>
+</form>
+<div class="bar"><p><%= total %> <%= total===1?'room':'rooms' %> found</p><small>Rates in KZT per night</small></div>
+<section class="cards">
+<% for(const room of items){ %>
+<a class="card" href="/rooms/<%= room.id %>">
+<div class="bar"><span class="badge <%= room.type %>"><%= room.type %></span><span>Floor <%= room.floor %></span></div>
+<h2>Room <%= room.number %></h2>
+<span><%= room.capacity %> <%= room.capacity===1?'guest':'guests' %></span>
+<p><%= room.amenities.join(' · ') %></p>
+<div class="bar rate"><strong><%= money(room.pricePerNight) %></strong><span>Details →</span></div></a>
+<% } %>
+</section>
+<% if(!items.length){ %><p>No rooms on this page. <a href="/rooms">Show all rooms</a></p><% } %>
+<div class="actions pager">
+<% if(filters.page>1){ %><a href="<%= link(filters.page-1) %>">← Previous</a><% } %>
+<% if(items.length){ %><span>Page <%= filters.page %> of <%= Math.ceil(total/filters.limit) %></span><% } %>
+<% if(filters.page*filters.limit<total){ %><a href="<%= link(filters.page+1) %>">Next →</a><% } %>
+</div>
+<%- include('../partials/footer') %>

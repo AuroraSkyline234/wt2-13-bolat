@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<section class="narrow">
+<a href="/rooms">← Rooms</a>
+<% if(message){ %><p class="notice"><%= message %></p><% } %>
+<article class="panel">
+<span class="badge <%= room.type %>"><%= room.type %></span>
+<h1>Room <%= room.number %></h1>
+<p><%= room.description %></p>
+<dl>
+<dt>Nightly rate</dt><dd><%= money(room.pricePerNight) %></dd>
+<dt>Capacity</dt><dd><%= room.capacity %></dd>
+<dt>Floor</dt><dd><%= room.floor %></dd>
+<dt>Amenities</dt><dd><%= room.amenities.join(', ')||'None listed' %></dd>
+</dl>
+<div class="actions"><a class="btn" href="/rooms/<%= room.id %>/edit">Edit room</a>
+<form method="post" action="/rooms/<%= room.id %>/delete" data-confirm><button class="danger">Delete room</button></form></div>
+</article></section>
+<%- include('../partials/footer') %>
